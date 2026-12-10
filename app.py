@@ -452,13 +452,8 @@ elif st.session_state.page == "Dashboard":
         st.write("Track squat repetitions and monitor your movement.")
 
         if st.button("Start Squat Workout"):
-            try:
-                subprocess.Popen(
-                    [sys.executable, "squat_detector.py"]
-                )
-                st.success("Squat checker launched!")
-            except Exception as e:
-                st.error(str(e))
+            go("Squat Workout")
+            st.rerun()
 
     with col2:
         st.markdown("### 🧍 Posture Detection")
@@ -481,6 +476,18 @@ elif st.session_state.page == "Dashboard":
         go("Home")
         st.rerun()
 
+# SQUAT WORKOUT PAGE
+elif st.session_state.page == "Squat Workout":
+
+    st.title("PosePro - Squat Checker")
+
+    if st.button("← Back to Dashboard"):
+        go("Dashboard")
+        st.rerun()
+
+    from squat_web import run_squat_checker
+
+    run_squat_checker()
 # ABOUT PAGE
 elif st.session_state.page == "About":
 
