@@ -1,7 +1,7 @@
-
 import streamlit as st
 import subprocess
 import sys
+from squat_web import run_squat_checker
 
 st.set_page_config(
     page_title="PosePro | AI Fitness",
@@ -452,13 +452,10 @@ elif st.session_state.page == "Dashboard":
         st.write("Track squat repetitions and monitor your movement.")
 
         if st.button("Start Squat Workout"):
-            try:
-                subprocess.Popen(
-                    [sys.executable, "squat_detector.py"]
-                )
-                st.success("Squat checker launched!")
-            except Exception as e:
-                st.error(str(e))
+            st.session_state.squat_active = True
+
+        if st.session_state.get("squat_active", False):
+            run_squat_checker()
 
     with col2:
         st.markdown("### 🧍 Posture Detection")
