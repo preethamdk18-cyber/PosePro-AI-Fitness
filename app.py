@@ -448,7 +448,7 @@ elif st.session_state.page == "Dashboard":
     col1, col2 = st.columns(2)
 
     with col1:
-        st.markdown("### 🏋️ Squat Checker")
+        st.markdown("### 🏋️ Squat Checker ")
         st.write("Track squat repetitions and monitor your movement.")
 
         if st.button("Start Squat Workout"):
@@ -498,6 +498,7 @@ elif st.session_state.page == "About":
     st.write("- MediaPipe")
     st.write("- NumPy")
     st.write("- Streamlit")
+    st.write("-HTML, css, js")
 
 # FOOTER
 st.markdown("---")
